@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Edit Task — To-Do List{% endblock %}
+
+{% block content %}
+<section class="card add-task-card">
+    <h2 class="card-title">
+        <span class="card-title-icon">✎</span> Edit Task
+    </h2>
+    <form method="POST" action="{{ url_for('edit_task', task_id=task.id) }}" class="add-form" id="edit-task-form">
+        <div class="form-group">
+            <label for="title">Title <span class="required">*</span></label>
+            <input
+                type="text"
+                id="title"
+                name="title"
+                value="{{ task.title }}"
+                required
+                maxlength="200"
+                autocomplete="off"
+            >
+        </div>
+        <div class="form-group">
+            <label for="description">Description <span class="optional">(optional)</span></label>
+            <textarea
+                id="description"
+                name="description"
+                rows="3"
+                maxlength="1000"
+            >{{ task.description or '' }}</textarea>
+        </div>
+        <div class="btn-row">
+            <button type="submit" class="btn btn-primary" id="save-task-btn">
+                <span class="btn-icon">💾</span> Save Changes
+            </button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary" id="cancel-edit-btn">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
